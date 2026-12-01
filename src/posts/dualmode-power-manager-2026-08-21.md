@@ -4,7 +4,7 @@ description: "Conoce DualMode, un conjunto de scripts de PowerShell para alterna
 author: "Zuk4r1"
 date: "2026-08-21"
 published: true
-tags: ["windows", "powershell", "pentesting", "bug bounty", "productividad", "virtualización"]
+tags: ["windows", "powershell", "pentesting", "BUG-BOUNTY", "productividad", "virtualización"]
 readTime: "10 min"
 ---
 
