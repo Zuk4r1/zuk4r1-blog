@@ -1,0 +1,139 @@
+/* Modo navideño. Se activa con la clase "navidad" en <html>. */
+
+html.navidad {
+  --nv-night: #07110c;
+  --nv-cranberry: #e0314b;
+  --nv-gold: #ffc857;
+  --nv-snow: #f4f7fb;
+  scrollbar-color: var(--nv-cranberry) var(--nv-night);
+}
+
+html.navidad ::selection {
+  background: var(--nv-cranberry);
+  color: var(--nv-snow);
+}
+
+html.navidad :focus-visible {
+  outline: 2px solid var(--nv-gold);
+  outline-offset: 2px;
+}
+
+/* Resplandor cálido en las esquinas superiores */
+.nv-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 0% 0%, rgba(224, 49, 75, 0.14), transparent 70%),
+    radial-gradient(60% 40% at 100% 0%, rgba(255, 200, 87, 0.1), transparent 70%);
+}
+
+/* Nieve (canvas) */
+.nv-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+}
+
+/* Guirnalda de luces */
+.nv-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.nv-lights::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 2px;
+  background: #0d2a1b;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nv-lights li {
+  position: relative;
+  width: 10px;
+  height: 15px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  animation: nv-twinkle 2.4s ease-in-out infinite;
+}
+
+.nv-lights li:nth-child(odd) {
+  margin-top: 10px;
+}
+
+/* Casquillo de la bombilla */
+.nv-lights li::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 6px;
+  height: 5px;
+  margin-left: -3px;
+  background: #0d2a1b;
+  border-radius: 2px 2px 0 0;
+}
+
+.nv-lights li:nth-child(4n + 1) { --c: #e0314b; }
+.nv-lights li:nth-child(4n + 2) { --c: #ffc857; }
+.nv-lights li:nth-child(4n + 3) { --c: #2fd57f; }
+.nv-lights li:nth-child(4n)     { --c: #5bb8ff; }
+
+@keyframes nv-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; box-shadow: 0 0 4px 1px var(--c); }
+}
+
+@media (max-width: 640px) {
+  .nv-lights li {
+    width: 8px;
+    height: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-lights li {
+    animation: none;
+  }
+}
+
+/* Interruptor */
+.nv-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 200, 87, 0.5);
+  border-radius: 999px;
+  background: rgba(7, 17, 12, 0.85);
+  color: #f4f7fb;
+  font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.nv-toggle:hover {
+  border-color: #ffc857;
+}
