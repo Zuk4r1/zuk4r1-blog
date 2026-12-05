@@ -3,6 +3,7 @@ import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Sidebar, SidebarOverlay } from '@/components/ui/sidebar';
 import { SearchBar } from '@/components/ui/search-bar';
+import Christmas from '@/components/christmas/Christmas';
 import { Routes, matchRoute } from '@/routes';
 import { normalizePath, RouterProvider } from '@/lib/router';
 import { Menu } from 'lucide-react';
@@ -118,6 +119,10 @@ export default function Aplicación() {
           </div>
           {open && <SidebarOverlay onClose={() => setOpen(false)} />}
         </div>
+
+        {/* Modo navideño: luces, nieve e interruptor (diciembre a 6 de enero) */}
+        <Christmas />
+
         <Toaster
           position="top-right"
           theme="dark"
