@@ -48,9 +48,3 @@ Descubre Cyber Book Vault y comienza tu próximo desafío.
 ¡Comparte esta iniciativa con la comunidad y ayudemos a construir una nueva generación de profesionales en ciberseguridad!
 
 **El conocimiento es poder. Aprender es nuestra mejor defensa.**
-
----
-
-#CyberBookVault #Ciberseguridad #HackingEtico #Pentesting
-#BugBounty #CyberSecurity #EthicalHacking #RedTeam
-#BlueTeam #InfoSec #Hacking #OSINT #LibrosDigitales
