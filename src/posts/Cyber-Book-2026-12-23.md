@@ -1,6 +1,6 @@
 ---
 title: "¡Cyber Book Vault: la biblioteca digital del hacking y la ciberseguridad!"
-date: 2026-03-16
+date: 2026-12-23
 author: Zuk4r1
 tags: [web,Pagina,Biblioteca]
 readTime: 4 min
